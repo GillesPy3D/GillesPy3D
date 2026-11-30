@@ -57,7 +57,7 @@ def _plot_iterate(self, show_labels=True, included_species_list=[]):
 
 
 class Trajectory():
-    """ Trajectory Dict created by a gillespy3 solver containing single trajectory, extends the UserDict object.
+    """ Trajectory Dict created by a gillespy3 solver containing single trajectory.
 
     :param data: A dictionary of trajectory values created by a solver
     :type data: UserDict
