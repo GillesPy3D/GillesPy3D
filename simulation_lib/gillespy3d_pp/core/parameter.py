@@ -35,7 +35,6 @@ class Parameter():
 
         self.name = name
         self.expression = expression
-        #super().__init__()
         #self.validate()
 
     def __str__(self):

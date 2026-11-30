@@ -25,7 +25,6 @@ NUMPY SOLVER UTILITIES BELOW
 def numpy_initialization(model):
     species_mappings = model._sanitized_species_names()
     species = list(species_mappings.keys())
-    #parameter_mappings = model._sanitized_parameter_names()
     number_species = len(species)
     return species_mappings, species, number_species
 
