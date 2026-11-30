@@ -17,7 +17,6 @@
 
 import sys
 
-#from .core import *
 from gillespy3d_pp.core import *
 from gillespy3d_pp.solvers import *
 

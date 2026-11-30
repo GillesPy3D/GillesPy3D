@@ -16,21 +16,11 @@
 
 # This module defines a model that simulates a discrete, stoachastic, mixed biochemical reaction network in python.
 
-# from gillespy3d.core.domain import Domain
 from gillespy3d_pp.core.species import Species
-# from gillespy3d.core.initialcondition import (
-#    InitialCondition,
-#   PlaceInitialCondition,
-#  ScatterInitialCondition,
-#    UniformInitialCondition
-# )
 from gillespy3d_pp.core.parameter import Parameter
 from gillespy3d_pp.core.simulation import Simulation
 from gillespy3d_pp.core.reaction import Reaction
-# from gillespy3d.core.boundarycondition import BoundaryCondition
-# from gillespy3d.core.datafunction import DataFunction
 from gillespy3d_pp.core.timespan import TimeSpan
-# from gillespy3d.solvers.build_expression import BuildExpression
 from gillespy3d_pp.core.error import ModelError, RateRuleError, AssignmentRuleError
 from gillespy3d_pp.core.raterule import RateRule
 from gillespy3d_pp.core.assignmentrule import AssignmentRule
