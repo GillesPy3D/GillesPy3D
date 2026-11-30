@@ -16,12 +16,10 @@
 
 import ast
 import uuid
-from json.encoder import JSONEncoder
 import numpy as np
 
 from gillespy3d_pp.core.species import Species
 from gillespy3d_pp.core.parameter import Parameter
-from gillespy3d_pp.core.error import ModelError
 
 class Reaction():
     """

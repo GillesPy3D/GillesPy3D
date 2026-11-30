@@ -13,11 +13,9 @@
 
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <http://www.gnu.org/licenses/>.
-import os
 from gillespy3d_pp.core.error import ResultError
 import numpy as np
-from datetime import datetime
-from collections import UserDict, UserList
+from collections import UserList
 import matplotlib.pyplot as plt  # pylint: disable=import-outside-toplevel
 
 

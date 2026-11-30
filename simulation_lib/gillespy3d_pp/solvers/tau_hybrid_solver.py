@@ -16,11 +16,9 @@
 
 
 import copy
-import random
 import math
-import sys
 from collections import OrderedDict
-from scipy.integrate import ode, LSODA
+from scipy.integrate import LSODA
 import heapq
 import numpy as np
 from gillespy3d_pp.utils import Tau
@@ -617,7 +615,6 @@ class TauHybridSolver():
                                              propensities, y_map, compiled_reactions, active_rr, event_queue,
                                              delayed_events, trigger_states, event_sensitivity, tau_step)
 
-        from functools import partial
         events = self.model.listOfEvents.values()
         dense_output = False
         int_args = [curr_state, self.model.listOfSpecies, self.model.listOfReactions,

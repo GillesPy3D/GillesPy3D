@@ -15,7 +15,6 @@
 # along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 import ast  # for dependency graphing
-import numpy as np
 from gillespy3d_pp.core.species import Species
 from gillespy3d_pp.core.error import ModelError
 
