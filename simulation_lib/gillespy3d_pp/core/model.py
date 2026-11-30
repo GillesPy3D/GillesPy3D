@@ -38,7 +38,6 @@ from gillespy3d_pp.core.result import Result
 from gillespy3d_pp.core.raterule import RateRule
 from gillespy3d_pp.core.assignmentrule import AssignmentRule
 from gillespy3d_pp.core.functiondefinition import FunctionDefinition
-from random import randint
 from collections import OrderedDict
 
 
@@ -491,28 +490,6 @@ class Model():
         sim = Simulation(self, number_of_trajectories,
                          dt, end_t, solver="HYBRID", tau_tol=tau_tol)
         return sim.run()
-
-
-#    def run(self, number_of_trajectories=1, seed=None):
-#        """
-#        Simulate the model. Returns a result object containing simulation results.
-#
-#        :param number_of_trajectories: How many trajectories should be run.
-#        :type number_of_trajectories: int
-#
-#        :param seed: The random seed given to the solver.
-#        :type seed: int
-#
-#        :returns: A GillesPy3D Result object containing simulation data.
-#        :rtype: gillespy3d.core.result.Result
-#        """
-#        if seed is None:
-#            seed = randint(1, 100000000)
-#
-#        # For now, just return a single result
-#        return Result(self, seed)
-#
-
 
     def add_rate_rule(self, rate_rule):
         """
