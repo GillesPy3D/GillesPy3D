@@ -677,18 +677,6 @@ class TauHybridSolver():
             # if not species.constant:  # constant/boundary_condition not yet modeled on Species
             curr_state[spec_name] = sol.y[y_map[spec_name]]
 
-        # Search for precise event times
-        '''
-        if len(model.listOfEvents):
-            event_times = self.__detect_events(event_sensitivity, sol, delayed_events,
-                                               trigger_states, curr_time, curr_state)
-        else:
-            event_times = {}
-
-        # Get next tau time
-        reaction_times = []
-        '''
-
         # Stochastic Reactions are also fired through a root-finding method
         # which mirrors the standard SSA probability.  Since we are using
         # Tau-Leaping, rather than firing reactions based on a direct poisson
@@ -1017,10 +1005,6 @@ class TauHybridSolver():
             if debug:
                 print("Setting Random number ",
                       curr_state[r], " for ", self.model.listOfReactions[r].name)
-
-        # Initialize event last-fired times to 0
-#        for e_name in self.model.listOfEvents:
-#            curr_state[e_name] = 0
 
         sanitized_species = self.model._sanitized_species_names()
         sanitized_parameters = self.model._sanitized_parameter_names()
