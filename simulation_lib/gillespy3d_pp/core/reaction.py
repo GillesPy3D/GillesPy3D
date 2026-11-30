@@ -399,8 +399,6 @@ class Reaction():
                 replacements.append(parameter_values[name])      # numeric
             elif name in species_mappings:
                 replacements.append(species_mappings[name])      # S[i]
-                # replacements = [parameter_mappings[name] if name in parameter_mappings else species_mappings[name]
-                #                 for name in names]
         sanitized_propensity = self.ode_propensity_function if ode else self.propensity_function
         for id, name in enumerate(names):
             sanitized_propensity = sanitized_propensity.replace(name, "{" + str(id) + "}")

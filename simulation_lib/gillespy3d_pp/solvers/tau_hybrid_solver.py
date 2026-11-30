@@ -630,7 +630,6 @@ class TauHybridSolver():
             tau_step = max(integrator_options['min_step'], tau_step)
         else:
             tau_step = max(1e-6, tau_step)
-        # next_tau = curr_time + tau_step
         last_curr_time = curr_time
 
         # Set curr time to next time a change occurs in the system outside of

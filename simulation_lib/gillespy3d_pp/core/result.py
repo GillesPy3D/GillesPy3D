@@ -87,21 +87,13 @@ class Trajectory():
         self.nextRecordedDataIndex = 0
 
     def record_state(self, curr_state):
-        ind = 0
         tempData = []
         for i in curr_state.values():
             tempData.append(i)
-            ind += 1
 
         self.data[:, self.nextRecordedDataIndex] = np.array(tempData)
-        # print(tempData)
 
         self.nextRecordedDataIndex += 1
-
-        # self.data[self.nextRecordedDataIndex,:] = curr_state.values()
-        # self.nextRecordedDataIndex +=1
-
-        # call record state in sim loop, then increment nextRecordedDataIndex
 
     def __getitem__(self, key):
         if isinstance(key, int):
