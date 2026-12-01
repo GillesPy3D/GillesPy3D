@@ -203,11 +203,9 @@ class TauHybridSolver():
 
             for key, value in self.model.listOfReactions[reaction].reactants.items():
                 spec_obj = self.model.listOfSpecies[key]
-                # if not spec_obj.constant and not spec_obj.boundary_condition:  # constant/boundary_condition not yet modeled on Species
                 factor[key] -= value
             for key, value in self.model.listOfReactions[reaction].products.items():
                 spec_obj = self.model.listOfSpecies[key]
-                # if not spec_obj.constant and not spec_obj.boundary_condition:  # constant/boundary_condition not yet modeled on Species
                 factor[key] += value
 
             for dep in dependencies[reaction]:
@@ -674,7 +672,6 @@ class TauHybridSolver():
         # flagged as deterministic.
 
         for spec_name, species in self.model.listOfSpecies.items():
-            # if not species.constant:  # constant/boundary_condition not yet modeled on Species
             curr_state[spec_name] = sol.y[y_map[spec_name]]
 
         # Stochastic Reactions are also fired through a root-finding method
