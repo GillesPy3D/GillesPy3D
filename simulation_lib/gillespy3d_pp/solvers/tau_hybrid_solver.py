@@ -202,10 +202,8 @@ class TauHybridSolver():
             factor = {dep: 0 for dep in dependencies[reaction]}
 
             for key, value in self.model.listOfReactions[reaction].reactants.items():
-                spec_obj = self.model.listOfSpecies[key]
                 factor[key] -= value
             for key, value in self.model.listOfReactions[reaction].products.items():
-                spec_obj = self.model.listOfSpecies[key]
                 factor[key] += value
 
             for dep in dependencies[reaction]:
@@ -671,7 +669,7 @@ class TauHybridSolver():
         # 'continuous', as well as 'dynamic' mode species which have been
         # flagged as deterministic.
 
-        for spec_name, species in self.model.listOfSpecies.items():
+        for spec_name in self.model.listOfSpecies:
             curr_state[spec_name] = sol.y[y_map[spec_name]]
 
         # Stochastic Reactions are also fired through a root-finding method
