@@ -16,11 +16,9 @@
 
 
 import copy
-import random
 import math
-import sys
 from collections import OrderedDict
-from scipy.integrate import ode, LSODA
+from scipy.integrate import LSODA
 import heapq
 import numpy as np
 from gillespy3d_pp.utils import Tau
@@ -204,12 +202,8 @@ class TauHybridSolver():
             factor = {dep: 0 for dep in dependencies[reaction]}
 
             for key, value in self.model.listOfReactions[reaction].reactants.items():
-                spec_obj = self.model.listOfSpecies[key]
-                # if not spec_obj.constant and not spec_obj.boundary_condition:  # constant/boundary_condition not yet modeled on Species
                 factor[key] -= value
             for key, value in self.model.listOfReactions[reaction].products.items():
-                spec_obj = self.model.listOfSpecies[key]
-                # if not spec_obj.constant and not spec_obj.boundary_condition:  # constant/boundary_condition not yet modeled on Species
                 factor[key] += value
 
             for dep in dependencies[reaction]:
@@ -617,7 +611,6 @@ class TauHybridSolver():
                                              propensities, y_map, compiled_reactions, active_rr, event_queue,
                                              delayed_events, trigger_states, event_sensitivity, tau_step)
 
-        from functools import partial
         events = self.model.listOfEvents.values()
         dense_output = False
         int_args = [curr_state, self.model.listOfSpecies, self.model.listOfReactions,
@@ -633,7 +626,6 @@ class TauHybridSolver():
             tau_step = max(integrator_options['min_step'], tau_step)
         else:
             tau_step = max(1e-6, tau_step)
-        # next_tau = curr_time + tau_step
         last_curr_time = curr_time
 
         # Set curr time to next time a change occurs in the system outside of
@@ -677,21 +669,8 @@ class TauHybridSolver():
         # 'continuous', as well as 'dynamic' mode species which have been
         # flagged as deterministic.
 
-        for spec_name, species in self.model.listOfSpecies.items():
-            # if not species.constant:  # constant/boundary_condition not yet modeled on Species
+        for spec_name in self.model.listOfSpecies:
             curr_state[spec_name] = sol.y[y_map[spec_name]]
-
-        # Search for precise event times
-        '''
-        if len(model.listOfEvents):
-            event_times = self.__detect_events(event_sensitivity, sol, delayed_events,
-                                               trigger_states, curr_time, curr_state)
-        else:
-            event_times = {}
-
-        # Get next tau time
-        reaction_times = []
-        '''
 
         # Stochastic Reactions are also fired through a root-finding method
         # which mirrors the standard SSA probability.  Since we are using
@@ -1021,10 +1000,6 @@ class TauHybridSolver():
             if debug:
                 print("Setting Random number ",
                       curr_state[r], " for ", self.model.listOfReactions[r].name)
-
-        # Initialize event last-fired times to 0
-#        for e_name in self.model.listOfEvents:
-#            curr_state[e_name] = 0
 
         sanitized_species = self.model._sanitized_species_names()
         sanitized_parameters = self.model._sanitized_parameter_names()

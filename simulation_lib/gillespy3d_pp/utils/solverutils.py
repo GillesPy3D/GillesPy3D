@@ -15,7 +15,6 @@
 # along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 import ast  # for dependency graphing
-import numpy as np
 from gillespy3d_pp.core.species import Species
 from gillespy3d_pp.core.error import ModelError
 
@@ -26,7 +25,6 @@ NUMPY SOLVER UTILITIES BELOW
 def numpy_initialization(model):
     species_mappings = model._sanitized_species_names()
     species = list(species_mappings.keys())
-    #parameter_mappings = model._sanitized_parameter_names()
     number_species = len(species)
     return species_mappings, species, number_species
 

@@ -13,7 +13,6 @@
 
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <http://www.gnu.org/licenses/>.
-import collections
 from gillespy3d_pp.core.error import ParameterError
 
 
@@ -36,7 +35,6 @@ class Parameter():
 
         self.name = name
         self.expression = expression
-        #super().__init__()
         #self.validate()
 
     def __str__(self):

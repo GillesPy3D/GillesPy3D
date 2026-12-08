@@ -13,11 +13,9 @@
 
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <http://www.gnu.org/licenses/>.
-import os
 from gillespy3d_pp.core.error import ResultError
 import numpy as np
-from datetime import datetime
-from collections import UserDict, UserList
+from collections import UserList
 import matplotlib.pyplot as plt  # pylint: disable=import-outside-toplevel
 
 
@@ -59,7 +57,7 @@ def _plot_iterate(self, show_labels=True, included_species_list=[]):
 
 
 class Trajectory():
-    """ Trajectory Dict created by a gillespy3 solver containing single trajectory, extends the UserDict object.
+    """ Trajectory Dict created by a gillespy3 solver containing single trajectory.
 
     :param data: A dictionary of trajectory values created by a solver
     :type data: UserDict
@@ -89,21 +87,13 @@ class Trajectory():
         self.nextRecordedDataIndex = 0
 
     def record_state(self, curr_state):
-        ind = 0
         tempData = []
         for i in curr_state.values():
             tempData.append(i)
-            ind += 1
 
         self.data[:, self.nextRecordedDataIndex] = np.array(tempData)
-        # print(tempData)
 
         self.nextRecordedDataIndex += 1
-
-        # self.data[self.nextRecordedDataIndex,:] = curr_state.values()
-        # self.nextRecordedDataIndex +=1
-
-        # call record state in sim loop, then increment nextRecordedDataIndex
 
     def __getitem__(self, key):
         if isinstance(key, int):

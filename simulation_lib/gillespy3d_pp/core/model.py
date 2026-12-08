@@ -16,29 +16,15 @@
 
 # This module defines a model that simulates a discrete, stoachastic, mixed biochemical reaction network in python.
 
-import numpy
-
-# from gillespy3d.core.domain import Domain
 from gillespy3d_pp.core.species import Species
-# from gillespy3d.core.initialcondition import (
-#    InitialCondition,
-#   PlaceInitialCondition,
-#  ScatterInitialCondition,
-#    UniformInitialCondition
-# )
 from gillespy3d_pp.core.parameter import Parameter
 from gillespy3d_pp.core.simulation import Simulation
 from gillespy3d_pp.core.reaction import Reaction
-# from gillespy3d.core.boundarycondition import BoundaryCondition
-# from gillespy3d.core.datafunction import DataFunction
 from gillespy3d_pp.core.timespan import TimeSpan
-# from gillespy3d.solvers.build_expression import BuildExpression
-from gillespy3d_pp.core.error import ModelError, ParameterError, RateRuleError, AssignmentRuleError
-from gillespy3d_pp.core.result import Result
+from gillespy3d_pp.core.error import ModelError, RateRuleError, AssignmentRuleError
 from gillespy3d_pp.core.raterule import RateRule
 from gillespy3d_pp.core.assignmentrule import AssignmentRule
 from gillespy3d_pp.core.functiondefinition import FunctionDefinition
-from random import randint
 from collections import OrderedDict
 
 
@@ -491,28 +477,6 @@ class Model():
         sim = Simulation(self, number_of_trajectories,
                          dt, end_t, solver="HYBRID", tau_tol=tau_tol)
         return sim.run()
-
-
-#    def run(self, number_of_trajectories=1, seed=None):
-#        """
-#        Simulate the model. Returns a result object containing simulation results.
-#
-#        :param number_of_trajectories: How many trajectories should be run.
-#        :type number_of_trajectories: int
-#
-#        :param seed: The random seed given to the solver.
-#        :type seed: int
-#
-#        :returns: A GillesPy3D Result object containing simulation data.
-#        :rtype: gillespy3d.core.result.Result
-#        """
-#        if seed is None:
-#            seed = randint(1, 100000000)
-#
-#        # For now, just return a single result
-#        return Result(self, seed)
-#
-
 
     def add_rate_rule(self, rate_rule):
         """
